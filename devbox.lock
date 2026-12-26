@@ -1,41 +1,41 @@
 {
   "lockfile_version": "1",
   "packages": {
-    "corepack_24@24.22.3": {
-      "last_modified": "2026-12-01T01:59:09Z",
-      "resolved": "github:NixOS/nixpkgs/478c8314389ef60a6286b825d8ab363ab62f73bd#corepack_24",
+    "corepack_24@24.24.0": {
+      "last_modified": "2026-12-24T13:03:40Z",
+      "resolved": "github:NixOS/nixpkgs/c6886d43ba48ee635b6fdd0959ce725b4d72efd2#corepack_24",
       "source": "devbox-search",
-      "version": "24.22.3",
+      "version": "24.24.0",
       "systems": {
         "aarch64-darwin": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/2zfv1cdys1kh3358337k87q6g5j4vqmw-corepack-nodejs-24.22.3",
+              "path": "/nix/store/llx9zms0sblblz0aradsbmvx85ramiz6-corepack-nodejs-24.24.0",
               "default": true
             }
           ],
-          "store_path": "/nix/store/2zfv1cdys1kh3358337k87q6g5j4vqmw-corepack-nodejs-24.22.3"
+          "store_path": "/nix/store/llx9zms0sblblz0aradsbmvx85ramiz6-corepack-nodejs-24.24.0"
         },
         "aarch64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/dd82pz5vh27vsjbv54449jxjbqzjl808-corepack-nodejs-24.22.3",
+              "path": "/nix/store/ya6i8s6y1jg5xs654izpnzbfanx4sfyd-corepack-nodejs-24.24.0",
               "default": true
             }
           ],
-          "store_path": "/nix/store/dd82pz5vh27vsjbv54449jxjbqzjl808-corepack-nodejs-24.22.3"
+          "store_path": "/nix/store/ya6i8s6y1jg5xs654izpnzbfanx4sfyd-corepack-nodejs-24.24.0"
         },
         "x86_64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/iizv3rha4i97ya1azch6gvnqr09w4waw-corepack-nodejs-24.22.3",
+              "path": "/nix/store/5kq9bvq382rfsd6k2zj23m4wsqr0vxca-corepack-nodejs-24.24.0",
               "default": true
             }
           ],
-          "store_path": "/nix/store/iizv3rha4i97ya1azch6gvnqr09w4waw-corepack-nodejs-24.22.3"
+          "store_path": "/nix/store/5kq9bvq382rfsd6k2zj23m4wsqr0vxca-corepack-nodejs-24.24.0"
         }
       }
     },
