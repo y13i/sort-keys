@@ -18,6 +18,6 @@ jobs:
       - run: devbox run -- pnpm ci
       - run: devbox run -- pnpm publish --no-git-checks --access=public
   publish-docker:
-    uses: y13i/actions/.github/workflows/docker.yml@1db94a8a1b4b0282b8057020d081aab2f11046e4 # main
+    uses: y13i/actions/.github/workflows/docker.yml@c64b56170c4c64086bc42ab30a13d4b1bb5a96c5 # main
     secrets:
       dockerhub-access-token: ${{ secrets.DOCKERHUB_ACCESS_TOKEN }}
