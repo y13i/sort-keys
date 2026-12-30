@@ -23,5 +23,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
-      - run: docker build --tag sort-keys-cli .
-      - run: echo '{"b":1,"a":2}' | docker run --rm --interactive sort-keys-cli
+      - run: docker build --tag sort-keys .
+      - run: echo '{"b":1,"a":2}' | docker run --rm --interactive sort-keys

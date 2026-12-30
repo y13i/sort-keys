@@ -20,34 +20,9 @@ jobs:
       - run: devbox run -- pnpm run build
       - run: devbox run -- pnpm publish --no-git-checks --access=public
   publish-docker:
-    runs-on: ubuntu-latest
     permissions:
       contents: read
       packages: write
-    steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: docker/setup-buildx-action@v4.4.1
-      - uses: docker/login-action@v4.8.0
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ github.token }}
-      - id: date
-        run: echo "date=$(date -u +'%Y-%m-%d')" >> "$GITHUB_OUTPUT"
-      - id: metadata
-        uses: docker/metadata-action@v6.2.0
-        with:
-          # Not github.repository: the image name predates the move from y13i/sort-keys-cli.
-          images: ghcr.io/y13i/sort-keys-cli
-          tags: |
-            type=sha
-            type=raw,value=latest
-            type=raw,value=${{ steps.date.outputs.date }}
-            type=semver,pattern={{version}}
-      - uses: docker/build-push-action@v7.4.0
-        with:
-          push: true
-          context: .
-          tags: ${{ steps.metadata.outputs.tags }}
-          labels: ${{ steps.metadata.outputs.labels }}
-          platforms: linux/amd64,linux/arm64
+    uses: y13i/actions/.github/workflows/docker.yml@0b3571d4a0722cc251c2b336f5e4d8966df0673b # main
+    secrets:
+      dockerhub-access-token: ${{ secrets.DOCKERHUB_ACCESS_TOKEN }}

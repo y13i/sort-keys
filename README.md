@@ -128,7 +128,7 @@ Sort YAML/JSON keys via STDIN. The CLI is bundled into a single file, so it adds
 npm install -g @y13i/sort-keys
 ```
 
-[The container image](https://github.com/users/y13i/packages/container/package/sort-keys-cli) is also available.
+[The container image](https://github.com/y13i/sort-keys/pkgs/container/sort-keys) is also available.
 
 ```
 Usage: sort-keys [options]
@@ -155,7 +155,7 @@ cat something.json | npx @y13i/sort-keys -o json | jq
 ```
 
 ```sh
-kubectl -n kube-system -o yaml get configmap kube-root-ca.crt | docker run --rm -i ghcr.io/y13i/sort-keys-cli:latest -k apiVersion kind metadata name namespace labels annotations
+kubectl -n kube-system -o yaml get configmap kube-root-ca.crt | docker run --rm -i ghcr.io/y13i/sort-keys:latest -k apiVersion kind metadata name namespace labels annotations
 ```
 
 ## Prior art
