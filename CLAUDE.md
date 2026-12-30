@@ -6,7 +6,5 @@ Use [devbox](https://www.jetify.com/devbox) to set up the environment (`devbox s
 
 ## Structure
 
-pnpm workspace with two packages, released together under one version:
-
-- `packages/sort-keys`: the library. Keep it free of runtime dependencies.
-- `packages/sort-keys-cli`: the CLI. CLI-only dependencies belong here.
+- `src/index.ts`: the library. It must not import the CLI or any runtime dependency.
+- `src/cli.ts`: the CLI, bundled with its dependencies into `dist/cli.js`. Keep those dependencies in `devDependencies` so that library users don't install them.

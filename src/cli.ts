@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 import { readFile } from "node:fs/promises";
-import { sortKeys } from "@y13i/sort-keys";
 import { program } from "commander";
 import { dump, load } from "js-yaml";
 
+import { sortKeys } from "./index.js";
+
 const { version } = JSON.parse(
-	await readFile(new URL("../package.json", import.meta.url)),
+	await readFile(new URL("../package.json", import.meta.url), "utf8"),
 );
 
 program
@@ -30,11 +31,11 @@ program
 
 const option = program.opts();
 
-const buffers = [];
+const buffers: Buffer[] = [];
 for await (const chunk of process.stdin) buffers.push(chunk);
 
 const inputString = Buffer.concat(buffers).toString();
-const data = load(inputString);
+const data = load(inputString) as Record<string, unknown>;
 
 const sortedData = sortKeys(data, {
 	depth: option.depth ? Number.parseInt(option.depth, 10) : undefined,

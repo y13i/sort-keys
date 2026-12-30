@@ -18,8 +18,7 @@ jobs:
           enable-cache: "false"
       - run: devbox run -- pnpm ci
       - run: devbox run -- pnpm run build
-      # Skips packages whose version is already on the registry.
-      - run: devbox run -- pnpm --recursive publish --no-git-checks --access=public
+      - run: devbox run -- pnpm publish --no-git-checks --access=public
   publish-docker:
     runs-on: ubuntu-latest
     permissions:
@@ -38,7 +37,7 @@ jobs:
       - id: metadata
         uses: docker/metadata-action@v6.2.0
         with:
-          # Not github.repository: the image name predates the monorepo.
+          # Not github.repository: the image name predates the move from y13i/sort-keys-cli.
           images: ghcr.io/y13i/sort-keys-cli
           tags: |
             type=sha
@@ -49,7 +48,6 @@ jobs:
         with:
           push: true
           context: .
-          file: packages/sort-keys-cli/Dockerfile
           tags: ${{ steps.metadata.outputs.tags }}
           labels: ${{ steps.metadata.outputs.labels }}
           platforms: linux/amd64,linux/arm64

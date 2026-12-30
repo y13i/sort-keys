@@ -1,15 +1,65 @@
 {
-	"name": "sort-keys-monorepo",
-	"private": true,
+	"name": "@y13i/sort-keys",
+	"version": "0.10.0",
+	"description": "Sort keys of an object. Includes a CLI for YAML/JSON.",
+	"author": {
+		"name": "Yoriki Honda",
+		"email": "y13i@y13i.com",
+		"url": "https://y13i.com/"
+	},
+	"license": "MIT",
+	"homepage": "https://github.com/y13i/sort-keys",
+	"bugs": {
+		"url": "https://github.com/y13i/sort-keys/issues"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/y13i/sort-keys.git"
+	},
+	"keywords": [
+		"sort",
+		"keys",
+		"object",
+		"cli",
+		"json",
+		"yaml"
+	],
 	"type": "module",
+	"sideEffects": false,
+	"exports": {
+		".": {
+			"import": "./dist/index.js",
+			"types": "./dist/index.d.ts"
+		}
+	},
+	"bin": {
+		"sort-keys": "./dist/cli.js"
+	},
+	"files": [
+		"dist/**/*"
+	],
 	"scripts": {
-		"build": "pnpm --recursive run build",
-		"test": "pnpm --recursive run test",
-		"typecheck": "pnpm --recursive run typecheck",
-		"lint": "biome check"
+		"test": "vitest run",
+		"watch": "vitest",
+		"build": "tsc --project tsconfig.build.json --module NodeNext --target esnext --declaration true --declarationMap true --outDir ./dist && rolldown --config",
+		"lint": "biome check",
+		"typecheck": "tsc --noEmit"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.6.12"
+		"@biomejs/biome": "2.6.12",
+		"@emnapi/core": "1.11.3",
+		"@emnapi/runtime": "1.11.3",
+		"@types/js-yaml": "4.0.9",
+		"@types/node": "26.6.12",
+		"@vitest/ui": "5.1.2",
+		"commander": "15.1.0",
+		"js-yaml": "5.6.1",
+		"rolldown": "1.3.4",
+		"typescript": "7.1.2",
+		"vitest": "5.1.2"
+	},
+	"engines": {
+		"node": ">=22"
 	},
 	"packageManager": "pnpm@12.31.0"
 }

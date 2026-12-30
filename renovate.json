@@ -10,6 +10,12 @@
 			"matchUpdateTypes": ["minor", "patch"],
 			"matchCurrentVersion": "!/^0/",
 			"automerge": true
+		},
+		{
+			"description": "Bundled into the CLI, so major updates need a review",
+			"matchPackageNames": ["commander", "js-yaml"],
+			"matchUpdateTypes": ["major"],
+			"automerge": false
 		}
 	]
 }
