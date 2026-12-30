@@ -1,0 +1,15 @@
+name: check
+on:
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: jetify-com/devbox-install-action@v0.16.0
+        with:
+          enable-cache: true
+      - run: devbox run -- pnpm ci
+      - run: devbox run -- pnpm exec biome check
+      - run: docker build --tag sort-keys-cli .
+      - run: echo '{"b":1,"a":2}' | docker run --rm --interactive sort-keys-cli
