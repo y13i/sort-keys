@@ -1,6 +1,6 @@
 {
 	"name": "@y13i/sort-keys-cli",
-	"version": "0.9.3",
+	"version": "0.9.4",
 	"description": "Sort keys of the given YAML/JSON via STDIN.",
 	"author": {
 		"name": "Yoriki Honda",
@@ -8,13 +8,14 @@
 		"url": "https://y13i.com/"
 	},
 	"license": "MIT",
-	"homepage": "https://github.com/y13i/sort-keys-cli",
+	"homepage": "https://github.com/y13i/sort-keys/tree/main/packages/sort-keys-cli",
 	"bugs": {
-		"url": "https://github.com/y13i/sort-keys-cli/issues"
+		"url": "https://github.com/y13i/sort-keys/issues"
 	},
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/y13i/sort-keys-cli.git"
+		"url": "git+https://github.com/y13i/sort-keys.git",
+		"directory": "packages/sort-keys-cli"
 	},
 	"keywords": [
 		"sort",
@@ -26,17 +27,16 @@
 	"bin": {
 		"sort-keys": "bin/index.js"
 	},
+	"files": [
+		"bin/**/*"
+	],
 	"type": "module",
 	"engines": {
 		"node": ">=22"
 	},
 	"dependencies": {
-		"@y13i/sort-keys": "0.9.1",
+		"@y13i/sort-keys": "workspace:*",
 		"commander": "15.1.0",
 		"js-yaml": "5.6.1"
-	},
-	"devDependencies": {
-		"@biomejs/biome": "2.6.12"
-	},
-	"packageManager": "pnpm@12.31.0"
+	}
 }

@@ -10,7 +10,7 @@ Sort YAML/JSON keys via STDIN.
 npm install -g @y13i/sort-keys-cli
 ```
 
-[The container image](https://github.com/y13i/sort-keys-cli/pkgs/container/sort-keys-cli) is also available.
+[The container image](https://github.com/users/y13i/packages/container/package/sort-keys-cli) is also available.
 
 ## Usage
 
@@ -44,4 +44,4 @@ kubectl -n kube-system -o yaml get configmap kube-root-ca.crt | docker run --rm 
 
 ## JavaScript Library
 
-See [y13i/sort-keys](https://github.com/y13i/sort-keys).
+See [@y13i/sort-keys](https://github.com/y13i/sort-keys/tree/main/packages/sort-keys).

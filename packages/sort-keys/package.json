@@ -1,6 +1,6 @@
 {
 	"name": "@y13i/sort-keys",
-	"version": "0.9.1",
+	"version": "0.9.4",
 	"description": "Sort keys of an object.",
 	"author": {
 		"name": "Yoriki Honda",
@@ -8,13 +8,14 @@
 		"url": "https://y13i.com/"
 	},
 	"license": "MIT",
-	"homepage": "https://github.com/y13i/sort-keys",
+	"homepage": "https://github.com/y13i/sort-keys/tree/main/packages/sort-keys",
 	"bugs": {
 		"url": "https://github.com/y13i/sort-keys/issues"
 	},
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/y13i/sort-keys.git"
+		"url": "git+https://github.com/y13i/sort-keys.git",
+		"directory": "packages/sort-keys"
 	},
 	"keywords": [
 		"sort",
@@ -22,6 +23,7 @@
 		"object"
 	],
 	"type": "module",
+	"sideEffects": false,
 	"exports": {
 		".": {
 			"import": "./dist/index.js",
@@ -35,11 +37,9 @@
 		"test": "vitest run",
 		"watch": "vitest",
 		"build": "tsc --project tsconfig.build.json --module NodeNext --target esnext --declaration true --declarationMap true --outDir ./dist",
-		"lint": "biome check",
 		"typecheck": "tsc --noEmit"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.6.12",
 		"@emnapi/core": "1.11.3",
 		"@emnapi/runtime": "1.11.3",
 		"@types/js-yaml": "4.0.9",
@@ -51,6 +51,5 @@
 	},
 	"engines": {
 		"node": ">=22"
-	},
-	"packageManager": "pnpm@12.31.0"
+	}
 }

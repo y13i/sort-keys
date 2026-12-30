@@ -122,7 +122,7 @@ sortKeys(
 
 ## CLI
 
-See [y13i/sort-keys-cli](https://github.com/y13i/sort-keys-cli).
+See [@y13i/sort-keys-cli](https://github.com/y13i/sort-keys/tree/main/packages/sort-keys-cli).
 
 ## Prior art
 
