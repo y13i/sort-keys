@@ -40,8 +40,8 @@
       }
     },
     "github:NixOS/nixpkgs/nixpkgs-unstable": {
-      "last_modified": "2026-12-01T11:01:33Z",
-      "resolved": "github:NixOS/nixpkgs/0239e8531fa85b5e6c75eb4bac462c20a9aae230?lastModified=1796122893&narHash=sha256-yWdn0ZJynCd2MH6Phnh4CBRNBgvkEQt07eGAvPh0yQ8%3D"
+      "last_modified": "2026-12-29T14:48:51Z",
+      "resolved": "github:NixOS/nixpkgs/6c59ec34264d197018d9025e28ee7dbfca99c74b?lastModified=1798555731&narHash=sha256-L3FzVy5Ykkx7hHbhPXbuKmeta08R90UNctUd%2BXT9ass%3D"
     },
     "nodejs@26.15.1": {
       "last_modified": "2026-12-24T13:03:40Z",
