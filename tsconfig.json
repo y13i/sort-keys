@@ -3,7 +3,7 @@
 		"declaration": false,
 		"declarationMap": false,
 		"sourceMap": false,
-		"target": "es2016",
+		"target": "esnext",
 		"lib": ["ESNext"],
 		"module": "NodeNext",
 		"moduleResolution": "NodeNext",
@@ -16,5 +16,5 @@
 		"noFallthroughCasesInSwitch": true,
 		"skipLibCheck": true
 	},
-	"include": ["src/**/*.ts", "vitest.config.ts"]
+	"include": ["src/**/*.ts", "rolldown.config.ts", "vitest.config.ts"]
 }

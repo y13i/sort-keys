@@ -19,3 +19,9 @@ jobs:
       - run: devbox run -- pnpm test
       - run: devbox run -- pnpm run lint
       - run: devbox run -- pnpm run typecheck
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: docker build --tag sort-keys .
+      - run: echo '{"b":1,"a":2}' | docker run --rm --interactive sort-keys

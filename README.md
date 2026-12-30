@@ -2,7 +2,7 @@
 
 [![npm version](https://badge.fury.io/js/@y13i%2Fsort-keys.svg)](https://badge.fury.io/js/@y13i%2Fsort-keys)
 
-Sort the keys of an object.
+Sort the keys of an object, as a JavaScript library or [from the command line](#cli).
 
 - [Live Demo](https://utils.y13i.com/sort-keys)
 - [Benchmark](https://gist.github.com/y13i/94615a038d591918bc41a004aa65e685)
@@ -122,7 +122,41 @@ sortKeys(
 
 ## CLI
 
-See [y13i/sort-keys-cli](https://github.com/y13i/sort-keys-cli).
+Sort YAML/JSON keys via STDIN. The CLI is bundled into a single file, so it adds no dependencies to the library.
+
+```sh
+npm install -g @y13i/sort-keys
+```
+
+[The container image](https://github.com/y13i/sort-keys/pkgs/container/sort-keys) is also available.
+
+```
+Usage: sort-keys [options]
+
+Sort YAML/JSON keys via STDIN.
+
+Options:
+  -V, --version                    output the version number
+  -d, --depth <number>             limits how many levels deep to recursively sort nested objects and arrays.
+  -k, --prioritize-keys <keys...>  keys listed here are moved to the front, in the order given, before the remaining keys are sorted alphabetically.
+  -p, --prioritize-primitives      keys with primitive values (numbers, strings, booleans, null, undefined) are sorted before keys with object or array values.
+  -o, --output <json|yaml>         output format (default: "yaml")
+  -h, --help                       display help for command
+```
+
+### Examples
+
+```sh
+echo '{"b": "foo", "a": "bar"}' | sort-keys
+```
+
+```sh
+cat something.json | npx @y13i/sort-keys -o json | jq
+```
+
+```sh
+kubectl -n kube-system -o yaml get configmap kube-root-ca.crt | docker run --rm -i ghcr.io/y13i/sort-keys:latest -k apiVersion kind metadata name namespace labels annotations
+```
 
 ## Prior art
 
